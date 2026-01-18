@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo 2D Narrativo - Abner Oliveira</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #121212;
+            --bg-card: #1a1a1a;
+            --text-primary: #e5e5e5;
+            --text-secondary: #a0a0a0;
+            --accent-blue: #4a9eff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .game-container {
+            background: var(--bg-card);
+            border: 1px solid rgba(74, 158, 255, 0.2);
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            color: var(--accent-blue);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .game-area {
+            background: var(--bg-secondary);
+            border: 2px solid rgba(74, 158, 255, 0.1);
+            border-radius: 8px;
+            padding: 30px;
+            min-height: 300px;
+            margin-bottom: 20px;
+        }
+
+        .story-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--text-primary);
+            margin-bottom: 30px;
+            min-height: 150px;
+        }
+
+        .choices {
+            display: grid;
+            gap: 15px;
+        }
+
+        .choice-btn {
+            background: var(--bg-primary);
+            border: 1px solid var(--accent-blue);
+            color: var(--accent-blue);
+            padding: 15px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .choice-btn:hover {
+            background: rgba(74, 158, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .back-btn:hover {
+            color: var(--accent-blue);
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>Jogo 2D Narrativo</h1>
+        
+        <div class="stats">
+            <span>Capítulo: <strong id="chapter">1</strong></span>
+            <span>Decisões: <strong id="decisions">0</strong></span>
+        </div>
+
+        <div class="game-area">
+            <div class="story-text" id="story">
+                Você está em uma floresta misteriosa. O sol se põe no horizonte e você precisa tomar uma decisão importante. O caminho à sua frente se divide em dois: um leva à esquerda, onde se ouve o som de água corrente, e outro à direita, onde há uma luz distante brilhando entre as árvores.
+            </div>
+
+            <div class="choices" id="choices">
+                <button class="choice-btn" onclick="makeChoice(0)">Seguir para a esquerda, em direção à água</button>
+                <button class="choice-btn" onclick="makeChoice(1)">Seguir para a direita, em direção à luz</button>
+            </div>
+        </div>
+
+        <a href="../index.html" class="back-btn">← Voltar ao Portfólio</a>
+    </div>
+
+    <script>
+        let currentChapter = 1;
+        let decisions = 0;
+
+        const storyTree = {
+            0: {
+                text: "Você encontra um rio cristalino. Uma ponte de pedra antiga cruza sobre ele. Do outro lado, você vê uma cabana com fumaça saindo da chaminé. O que você faz?",
+                choices: [
+                    { text: "Atravessar a ponte e ir até a cabana", next: 2 },
+                    { text: "Seguir o rio pela margem", next: 3 }
+                ]
+            },
+            1: {
+                text: "Você segue em direção à luz. Ao se aproximar, percebe que é uma fogueira acesa no centro de um acampamento abandonado. Há rastros de algo grande ao redor. Você ouve um grunhido ao longe. O que você faz?",
+                choices: [
+                    { text: "Investigar o acampamento com cuidado", next: 4 },
+                    { text: "Esconder-se e observar à distância", next: 5 }
+                ]
+            },
+            2: {
+                text: "Você atravessa a ponte com segurança. Ao chegar na cabana, um velho sábio te recebe. Ele oferece três poções: uma azul, uma vermelha e uma verde. 'Escolha com sabedoria', ele diz.",
+                choices: [
+                    { text: "Escolher a poção azul", next: 6 },
+                    { text: "Escolher a poção vermelha", next: 7 },
+                    { text: "Recusar educadamente", next: 8 }
+                ]
+            },
+            3: {
+                text: "Você segue o rio e encontra uma caverna escondida atrás de uma cachoeira. Dentro, há antigas inscrições nas paredes e um baú misterioso no centro. O que você faz?",
+                choices: [
+                    { text: "Ler as inscrições nas paredes", next: 9 },
+                    { text: "Abrir o baú", next: 10 }
+                ]
+            },
+            4: {
+                text: "Você encontra um diário esquecido no acampamento. Ele menciona um tesouro escondido em um local marcado com 'X' no mapa. Também há uma lanterna funcionando. Você pega ambos.",
+                choices: [
+                    { text: "Seguir o mapa para o tesouro", next: 11 },
+                    { text: "Voltar e procurar outro caminho", next: 0 }
+                ]
+            },
+            5: {
+                text: "Você se esconde atrás de uma árvore. Um grande urso passa por perto, mas não te nota. Após ele sair, você encontra uma trilha que leva a uma clareira iluminada pela lua.",
+                choices: [
+                    { text: "Seguir a trilha para a clareira", next: 12 },
+                    { text: "Voltar ao acampamento", next: 4 }
+                ]
+            },
+            6: {
+                text: "A poção azul te dá visão noturna! Agora você pode ver claramente no escuro. O sábio te dá um mapa antigo e te deseja boa sorte. Você encontrou uma habilidade especial!",
+                choices: [
+                    { text: "Continuar a jornada", next: 13 }
+                ]
+            },
+            7: {
+                text: "A poção vermelha aumenta sua força! Você sente uma energia pulsando em suas veias. O sábio te dá uma espada mágica como presente. Você está mais forte agora!",
+                choices: [
+                    { text: "Continuar a jornada", next: 13 }
+                ]
+            },
+            8: {
+                text: "O sábio sorri: 'Sabedoria é a melhor magia'. Ele te ensina uma palavra mágica que pode abrir portas fechadas. Você ganhou conhecimento valioso!",
+                choices: [
+                    { text: "Continuar a jornada", next: 13 }
+                ]
+            },
+            9: {
+                text: "As inscrições contam a história de um antigo guardião que protege um artefato poderoso. A chave para encontrá-lo está na última linha: 'Onde a sombra encontra a luz'.",
+                choices: [
+                    { text: "Procurar o local descrito", next: 14 },
+                    { text: "Abrir o baú primeiro", next: 10 }
+                ]
+            },
+            10: {
+                text: "O baú contém um pergaminho com um feitiço de proteção e uma chave dourada. O feitiço pode ser usado uma vez para te proteger de perigo. A chave pode abrir qualquer porta comum.",
+                choices: [
+                    { text: "Continuar explorando", next: 13 }
+                ]
+            },
+            11: {
+                text: "Seguindo o mapa, você chega a um antigo templo. A porta está trancada. Usando a chave ou o feitiço que você encontrou, você consegue entrar. Dentro há uma câmara com três portais mágicos!",
+                choices: [
+                    { text: "Entrar no portal azul", next: 15 },
+                    { text: "Entrar no portal vermelho", next: 16 },
+                    { text: "Entrar no portal verde", next: 17 }
+                ]
+            },
+            12: {
+                text: "Na clareira, há um círculo de pedras antigas. No centro, uma placa diz: 'Para aqueles que buscam conhecimento'. Uma voz etérea te oferece uma pergunta. Você responde corretamente e ganha um amuleto da sabedoria!",
+                choices: [
+                    { text: "Continuar a aventura", next: 13 }
+                ]
+            },
+            13: {
+                text: "Você continua sua jornada com novos poderes e itens. A noite se aproxima e você precisa encontrar um local seguro. No horizonte, você vê três possibilidades: uma torre antiga, uma vila iluminada e um caminho que desaparece na floresta escura.",
+                choices: [
+                    { text: "Ir para a torre", next: 18 },
+                    { text: "Ir para a vila", next: 19 },
+                    { text: "Seguir o caminho escuro", next: 20 }
+                ]
+            },
+            14: {
+                text: "Encontrando o local onde 'a sombra encontra a luz', você descobre uma entrada secreta. Dentro há uma biblioteca antiga com livros flutuantes. O guardião aparece e, impressionado com sua determinação, te dá uma relíquia poderosa!",
+                choices: [
+                    { text: "Aceitar e continuar", next: 13 }
+                ]
+            },
+            15: {
+                text: "O portal azul te leva a um reino de conhecimento! Você encontra uma biblioteca infinita e aprende segredos antigos. Sua jornada continua com sabedoria infinita...",
+                choices: [
+                    { text: "Fim da aventura (Reiniciar)", next: 'restart' }
+                ]
+            },
+            16: {
+                text: "O portal vermelho te transporta para um campo de batalha épico! Você luta bravamente e se torna um herói lendário. Sua coragem é lembrada por gerações...",
+                choices: [
+                    { text: "Fim da aventura (Reiniciar)", next: 'restart' }
+                ]
+            },
+            17: {
+                text: "O portal verde te leva a um jardim mágico onde o tempo não passa. Você encontra paz e harmonia. Esta é uma jornada de autoconhecimento...",
+                choices: [
+                    { text: "Fim da aventura (Reiniciar)", next: 'restart' }
+                ]
+            },
+            18: {
+                text: "A torre pertence a uma feiticeira poderosa. Ela te desafia a um jogo de lógica. Você vence e ela se torna sua aliada, oferecendo magia poderosa para continuar sua jornada!",
+                choices: [
+                    { text: "Fim da aventura (Reiniciar)", next: 'restart' }
+                ]
+            },
+            19: {
+                text: "Na vila, você encontra pessoas acolhedoras que precisam de ajuda. Você os ajuda e se torna parte da comunidade. Você encontrou seu lugar no mundo!",
+                choices: [
+                    { text: "Fim da aventura (Reiniciar)", next: 'restart' }
+                ]
+            },
+            20: {
+                text: "O caminho escuro leva você a uma aventura ainda maior. Você enfrenta seus medos e emerge mais forte. Esta jornada não tem fim... ela apenas começa.",
+                choices: [
+                    { text: "Fim da aventura (Reiniciar)", next: 'restart' }
+                ]
+            }
+        };
+
+        function makeChoice(choiceIndex) {
+            decisions++;
+            document.getElementById('decisions').textContent = decisions;
+
+            const currentStory = storyTree[currentChapter - 1];
+            if (!currentStory) {
+                restart();
+                return;
+            }
+
+            const choice = currentStory.choices[choiceIndex];
+            if (!choice) return;
+
+            if (choice.next === 'restart') {
+                setTimeout(() => {
+                    alert('Fim da aventura! Sua jornada foi memorável.');
+                    restart();
+                }, 500);
+                return;
+            }
+
+            currentChapter = choice.next + 1;
+            document.getElementById('chapter').textContent = currentChapter;
+
+            const nextStory = storyTree[choice.next];
+            if (nextStory) {
+                document.getElementById('story').textContent = nextStory.text;
+                
+                const choicesHtml = nextStory.choices.map((ch, idx) => 
+                    `<button class="choice-btn" onclick="makeChoice(${idx})">${ch.text}</button>`
+                ).join('');
+                
+                document.getElementById('choices').innerHTML = choicesHtml;
+            }
+        }
+
+        function restart() {
+            currentChapter = 1;
+            decisions = 0;
+            document.getElementById('chapter').textContent = currentChapter;
+            document.getElementById('decisions').textContent = decisions;
+            document.getElementById('story').textContent = 
+                "Você está em uma floresta misteriosa. O sol se põe no horizonte e você precisa tomar uma decisão importante. O caminho à sua frente se divide em dois: um leva à esquerda, onde se ouve o som de água corrente, e outro à direita, onde há uma luz distante brilhando entre as árvores.";
+            document.getElementById('choices').innerHTML = `
+                <button class="choice-btn" onclick="makeChoice(0)">Seguir para a esquerda, em direção à água</button>
+                <button class="choice-btn" onclick="makeChoice(1)">Seguir para a direita, em direção à luz</button>
+            `;
+        }
+    </script>
+</body>
+</html>

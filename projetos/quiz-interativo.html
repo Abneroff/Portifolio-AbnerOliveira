@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interativo Python - Abner Oliveira</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #121212;
+            --bg-card: #1a1a1a;
+            --text-primary: #e5e5e5;
+            --text-secondary: #a0a0a0;
+            --accent-blue: #4a9eff;
+            --success: #4ade80;
+            --danger: #f87171;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--bg-card);
+            border: 1px solid rgba(74, 158, 255, 0.2);
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+        }
+
+        h1 {
+            color: var(--accent-blue);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .question-number {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .question {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .option {
+            padding: 15px 20px;
+            background: var(--bg-secondary);
+            border: 2px solid rgba(74, 158, 255, 0.2);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .option:hover {
+            border-color: var(--accent-blue);
+            background: rgba(74, 158, 255, 0.1);
+        }
+
+        .option.selected {
+            border-color: var(--accent-blue);
+            background: rgba(74, 158, 255, 0.15);
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background: rgba(74, 222, 128, 0.2);
+        }
+
+        .option.incorrect {
+            border-color: var(--danger);
+            background: rgba(248, 113, 113, 0.2);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: var(--accent-blue);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #5aaaff;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .score {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 18px;
+            color: var(--accent-blue);
+        }
+
+        .result-screen {
+            text-align: center;
+        }
+
+        .result-score {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin: 20px 0;
+        }
+
+        .result-message {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .back-btn {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .back-btn:hover {
+            color: var(--accent-blue);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Quiz Interativo Python</h1>
+        
+        <div id="quizArea">
+            <div class="question-number" id="questionNumber">Pergunta 1 de 5</div>
+            <div class="score" id="score">Pontuação: 0</div>
+            <div class="question" id="question"></div>
+            <div class="options" id="options"></div>
+            <button id="nextBtn" onclick="nextQuestion()" disabled>Próxima Pergunta</button>
+        </div>
+
+        <div id="resultArea" class="result-screen" style="display: none;">
+            <h2>Quiz Finalizado!</h2>
+            <div class="result-score" id="finalScore">0/5</div>
+            <div class="result-message" id="resultMessage"></div>
+            <button onclick="restartQuiz()">Tentar Novamente</button>
+        </div>
+
+        <a href="../index.html" class="back-btn">← Voltar ao Portfólio</a>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "Qual é a sintaxe correta para criar uma lista vazia em Python?",
+                options: ["list()", "[]", "new list()", "list = ()"],
+                correct: 1
+            },
+            {
+                question: "Qual método Python é usado para adicionar um item ao final de uma lista?",
+                options: ["append()", "add()", "insert()", "push()"],
+                correct: 0
+            },
+            {
+                question: "Em Python, qual palavra-chave é usada para definir uma função?",
+                options: ["function", "def", "fun", "define"],
+                correct: 1
+            },
+            {
+                question: "Qual é o operador usado para exponenciação em Python?",
+                options: ["^", "**", "exp()", "pow()"],
+                correct: 1
+            },
+            {
+                question: "Qual método é usado para remover espaços em branco do início e fim de uma string?",
+                options: ["trim()", "strip()", "remove()", "clean()"],
+                correct: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedOption = -1;
+
+        function loadQuestion() {
+            const question = questions[currentQuestion];
+            document.getElementById('questionNumber').textContent = 
+                `Pergunta ${currentQuestion + 1} de ${questions.length}`;
+            document.getElementById('question').textContent = question.question;
+            document.getElementById('score').textContent = `Pontuação: ${score}`;
+
+            const optionsHtml = question.options.map((option, index) => 
+                `<div class="option" onclick="selectOption(${index})">${option}</div>`
+            ).join('');
+
+            document.getElementById('options').innerHTML = optionsHtml;
+            document.getElementById('nextBtn').disabled = true;
+            selectedOption = -1;
+        }
+
+        function selectOption(index) {
+            if (selectedOption !== -1) return; // Se já selecionou, impede nova seleção
+
+            const options = document.querySelectorAll('.option');
+            options.forEach((opt, i) => {
+                opt.classList.remove('selected');
+                if (i === index) opt.classList.add('selected');
+            });
+
+            selectedOption = index;
+            document.getElementById('nextBtn').disabled = false;
+
+            // Mostrar resultado imediatamente
+            const correct = questions[currentQuestion].correct;
+            options[correct].classList.add('correct');
+            if (index !== correct) {
+                options[index].classList.add('incorrect');
+            } else {
+                score++;
+                document.getElementById('score').textContent = `Pontuação: ${score}`;
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quizArea').style.display = 'none';
+            document.getElementById('resultArea').style.display = 'block';
+            document.getElementById('finalScore').textContent = `${score}/${questions.length}`;
+            
+            const percentage = (score / questions.length) * 100;
+            let message = '';
+            if (percentage === 100) {
+                message = 'Perfeito! Você acertou todas as questões!';
+            } else if (percentage >= 80) {
+                message = 'Excelente! Você tem um bom conhecimento de Python!';
+            } else if (percentage >= 60) {
+                message = 'Bom trabalho! Continue estudando para melhorar!';
+            } else {
+                message = 'Continue praticando! Você vai melhorar!';
+            }
+            document.getElementById('resultMessage').textContent = message;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            selectedOption = -1;
+            document.getElementById('quizArea').style.display = 'block';
+            document.getElementById('resultArea').style.display = 'none';
+            loadQuestion();
+        }
+
+        window.addEventListener('load', () => {
+            loadQuestion();
+        });
+    </script>
+</body>
+</html>

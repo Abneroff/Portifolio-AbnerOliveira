@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Científica JavaScript - Abner Oliveira</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #121212;
+            --bg-card: #1a1a1a;
+            --text-primary: #e5e5e5;
+            --text-secondary: #a0a0a0;
+            --accent-blue: #4a9eff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .calculator-container {
+            background: var(--bg-card);
+            border: 1px solid rgba(74, 158, 255, 0.2);
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: var(--accent-blue);
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 24px;
+        }
+
+        .display {
+            background: var(--bg-secondary);
+            border: 1px solid rgba(74, 158, 255, 0.2);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-end;
+        }
+
+        .display-expression {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+            min-height: 20px;
+        }
+
+        .display-result {
+            font-size: 32px;
+            color: var(--text-primary);
+            font-weight: 600;
+            word-wrap: break-word;
+            word-break: break-all;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+
+        button {
+            padding: 15px;
+            background: var(--bg-secondary);
+            border: 1px solid rgba(74, 158, 255, 0.2);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background: rgba(74, 158, 255, 0.1);
+            border-color: var(--accent-blue);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .operator {
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        .function {
+            background: rgba(74, 158, 255, 0.1);
+            color: var(--accent-blue);
+            font-size: 12px;
+        }
+
+        .equals {
+            background: var(--accent-blue);
+            color: white;
+            border-color: var(--accent-blue);
+        }
+
+        .equals:hover {
+            background: #5aaaff;
+        }
+
+        .clear {
+            color: #f87171;
+        }
+
+        .back-btn {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .back-btn:hover {
+            color: var(--accent-blue);
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator-container">
+        <h1>Calculadora Científica JavaScript</h1>
+        
+        <div class="display">
+            <div class="display-expression" id="expression"></div>
+            <div class="display-result" id="result">0</div>
+        </div>
+
+        <div class="buttons">
+            <button class="function" onclick="insertFunction('sin(')">sin</button>
+            <button class="function" onclick="insertFunction('cos(')">cos</button>
+            <button class="function" onclick="insertFunction('tan(')">tan</button>
+            <button class="function" onclick="insertFunction('log(')">log</button>
+            <button class="clear" onclick="clearAll()">C</button>
+
+            <button class="function" onclick="insertFunction('sqrt(')">√</button>
+            <button class="function" onclick="insertFunction('pow(')">x^y</button>
+            <button onclick="appendNumber('7')">7</button>
+            <button onclick="appendNumber('8')">8</button>
+            <button onclick="appendNumber('9')">9</button>
+
+            <button class="function" onclick="insertFunction('pi')">π</button>
+            <button class="function" onclick="insertFunction('e')">e</button>
+            <button onclick="appendNumber('4')">4</button>
+            <button onclick="appendNumber('5')">5</button>
+            <button onclick="appendNumber('6')">6</button>
+
+            <button class="operator" onclick="appendOperator('(')">(</button>
+            <button class="operator" onclick="appendOperator(')')">)</button>
+            <button onclick="appendNumber('1')">1</button>
+            <button onclick="appendNumber('2')">2</button>
+            <button onclick="appendNumber('3')">3</button>
+
+            <button class="operator" onclick="appendOperator('/')">/</button>
+            <button class="operator" onclick="appendOperator('*')">×</button>
+            <button onclick="appendNumber('0')">0</button>
+            <button onclick="appendDecimal()">.</button>
+            <button class="operator" onclick="appendOperator('-')">-</button>
+
+            <button class="operator" onclick="appendOperator('+')">+</button>
+            <button class="function" onclick="toggleSign()">±</button>
+            <button class="function" onclick="deleteLast()">⌫</button>
+            <button class="equals" onclick="calculate()">=</button>
+            <button class="clear" onclick="clearEntry()">CE</button>
+        </div>
+
+        <a href="../index.html" class="back-btn">← Voltar ao Portfólio</a>
+    </div>
+
+    <script>
+        let currentInput = '0';
+        let expression = '';
+        let shouldReset = false;
+
+        const functions = {
+            'sin(': (x) => Math.sin(x),
+            'cos(': (x) => Math.cos(x),
+            'tan(': (x) => Math.tan(x),
+            'log(': (x) => Math.log10(x),
+            'sqrt(': (x) => Math.sqrt(x),
+            'pow(': (x, y) => Math.pow(x, y),
+            'pi': Math.PI,
+            'e': Math.E
+        };
+
+        function updateDisplay() {
+            document.getElementById('result').textContent = currentInput || '0';
+            document.getElementById('expression').textContent = expression;
+        }
+
+        function insertFunction(func) {
+            if (shouldReset) {
+                currentInput = '';
+                expression = '';
+                shouldReset = false;
+            }
+
+            if (func === 'pi' || func === 'e') {
+                currentInput = currentInput === '0' ? functions[func].toString() : currentInput + functions[func].toString();
+            } else {
+                currentInput = currentInput === '0' ? func : currentInput + func;
+            }
+            updateDisplay();
+        }
+
+        function appendNumber(num) {
+            if (shouldReset) {
+                currentInput = '';
+                expression = '';
+                shouldReset = false;
+            }
+
+            if (currentInput === '0' && num !== '.') {
+                currentInput = num;
+            } else if (currentInput.length < 30) {
+                currentInput += num;
+            }
+            updateDisplay();
+        }
+
+        function appendOperator(op) {
+            if (shouldReset) {
+                shouldReset = false;
+            }
+
+            if (expression && !/[+\-×/(]$/.test(expression)) {
+                expression += currentInput + ' ' + op + ' ';
+                currentInput = '0';
+            } else if (expression) {
+                expression = expression.slice(0, -3) + op + ' ';
+            } else {
+                expression = currentInput + ' ' + op + ' ';
+                currentInput = '0';
+            }
+            updateDisplay();
+        }
+
+        function appendDecimal() {
+            if (shouldReset) {
+                currentInput = '0';
+                shouldReset = false;
+            }
+
+            if (!currentInput.includes('.')) {
+                currentInput += '.';
+                updateDisplay();
+            }
+        }
+
+        function clearAll() {
+            currentInput = '0';
+            expression = '';
+            updateDisplay();
+        }
+
+        function clearEntry() {
+            currentInput = '0';
+            updateDisplay();
+        }
+
+        function deleteLast() {
+            if (currentInput.length > 1) {
+                currentInput = currentInput.slice(0, -1);
+            } else {
+                currentInput = '0';
+            }
+            updateDisplay();
+        }
+
+        function toggleSign() {
+            if (currentInput !== '0' && !isNaN(currentInput)) {
+                currentInput = currentInput.startsWith('-') 
+                    ? currentInput.slice(1) 
+                    : '-' + currentInput;
+                updateDisplay();
+            }
+        }
+
+        function evaluateExpression(expr) {
+            // Substituir funções e constantes
+            expr = expr.replace(/sin\(/g, 'Math.sin(')
+                      .replace(/cos\(/g, 'Math.cos(')
+                      .replace(/tan\(/g, 'Math.tan(')
+                      .replace(/log\(/g, 'Math.log10(')
+                      .replace(/sqrt\(/g, 'Math.sqrt(')
+                      .replace(/pow\(/g, 'Math.pow(')
+                      .replace(/π/g, Math.PI.toString())
+                      .replace(/e\b/g, Math.E.toString())
+                      .replace(/×/g, '*')
+                      .replace(/÷/g, '/');
+
+            // Processar expressão completa
+            try {
+                // Remover espaços
+                expr = expr.replace(/\s+/g, '');
+                
+                // Avaliar
+                const result = Function('"use strict"; return (' + expr + ')')();
+                
+                if (isNaN(result) || !isFinite(result)) {
+                    throw new Error('Erro');
+                }
+
+                // Formatar resultado
+                if (result.toString().includes('.')) {
+                    return parseFloat(result.toFixed(10)).toString().replace(/\.?0+$/, '');
+                }
+                return result.toString();
+            } catch (error) {
+                throw new Error('Erro na expressão');
+            }
+        }
+
+        function calculate() {
+            if (!expression && !currentInput.includes('(') && !isNaN(currentInput)) {
+                return;
+            }
+
+            try {
+                const fullExpression = expression + currentInput;
+                const result = evaluateExpression(fullExpression);
+                
+                currentInput = result;
+                expression = fullExpression + ' =';
+                shouldReset = true;
+                updateDisplay();
+            } catch (error) {
+                currentInput = 'Erro';
+                expression = '';
+                shouldReset = true;
+                updateDisplay();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abner Oliveira - Desenvolvedor de Sistemas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #121212;
+            --bg-card: #1a1a1a;
+            --text-primary: #e5e5e5;
+            --text-secondary: #a0a0a0;
+            --accent-blue: #4a9eff;
+            --accent-blue-hover: #5aaaff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background com textura sutil */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(74, 158, 255, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(74, 158, 255, 0.02) 0%, transparent 50%),
+                linear-gradient(180deg, transparent 0%, rgba(74, 158, 255, 0.01) 100%);
+            background-size: 100% 100%;
+            pointer-events: none;
+            z-index: 0;
+            animation: subtleMove 20s ease-in-out infinite;
+        }
+
+        @keyframes subtleMove {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-10px, -10px); }
+        }
+
+        /* Pontos discretos */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(74, 158, 255, 0.02) 2px, rgba(74, 158, 255, 0.02) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(74, 158, 255, 0.02) 2px, rgba(74, 158, 255, 0.02) 4px);
+            background-size: 200px 200px;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navegação */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(74, 158, 255, 0.1);
+            padding: 20px 0;
+            z-index: 1000;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 32px;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content .subtitle {
+            font-size: 20px;
+            color: var(--accent-blue);
+            font-weight: 500;
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Seções */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        section h2 {
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 48px;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+        }
+
+        /* Sobre */
+        #sobre {
+            background: var(--bg-secondary);
+        }
+
+        #sobre p {
+            font-size: 17px;
+            color: var(--text-secondary);
+            max-width: 800px;
+            line-height: 1.8;
+        }
+
+        /* Projetos */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(74, 158, 255, 0.1);
+            padding: 32px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            border-color: rgba(74, 158, 255, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(74, 158, 255, 0.1);
+        }
+
+        .project-type {
+            font-size: 12px;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .project-card h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .project-card p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .project-card a {
+            text-decoration: none;
+            display: block;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            cursor: pointer;
+        }
+
+        .project-link {
+            color: var(--accent-blue);
+            font-size: 14px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.3s;
+        }
+
+        .project-link:hover {
+            color: var(--accent-blue-hover);
+        }
+
+        /* Habilidades */
+        #habilidades {
+            background: var(--bg-secondary);
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .skill-item {
+            padding: 12px 24px;
+            background: var(--bg-card);
+            border: 1px solid rgba(74, 158, 255, 0.1);
+            border-radius: 6px;
+            font-size: 15px;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        /* Rodapé */
+        footer {
+            border-top: 1px solid rgba(74, 158, 255, 0.1);
+            padding: 48px 0;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 24px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        footer p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .contact-info {
+            margin-top: 15px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .contact-info a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-info a:hover {
+            color: var(--accent-blue-hover);
+        }
+
+        /* Animações de Scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in.delay-1 { transition-delay: 0.1s; }
+        .fade-in.delay-2 { transition-delay: 0.2s; }
+        .fade-in.delay-3 { transition-delay: 0.3s; }
+        .fade-in.delay-4 { transition-delay: 0.4s; }
+
+        /* Vinheta de Abertura */
+        .vinheta {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+            transition: opacity 1s ease-out;
+        }
+
+        .vinheta.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .vinheta-content {
+            text-align: center;
+        }
+
+        .vinheta-logo {
+            font-size: 56px;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: vinhetaFadeIn 1s ease-out 0.5s forwards;
+        }
+
+        .vinheta-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: vinhetaFadeIn 1s ease-out 1s forwards;
+        }
+
+        .vinheta-line {
+            width: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            margin: 30px auto;
+            animation: vinhetaLine 1s ease-out 1.5s forwards;
+        }
+
+        @keyframes vinhetaFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes vinhetaLine {
+            to {
+                width: 150px;
+            }
+        }
+
+        @keyframes vinhetaGlow {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(74, 158, 255, 0.5);
+            }
+            50% {
+                text-shadow: 0 0 40px rgba(74, 158, 255, 0.8), 0 0 60px rgba(74, 158, 255, 0.4);
+            }
+        }
+
+        .vinheta-logo {
+            animation: vinhetaFadeIn 1s ease-out 0.5s forwards, vinhetaGlow 2s ease-in-out 1.5s infinite;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 42px;
+            }
+
+            .hero-content .subtitle {
+                font-size: 18px;
+            }
+
+            .hero-content p {
+                font-size: 16px;
+            }
+
+            section h2 {
+                font-size: 28px;
+            }
+
+            nav ul {
+                gap: 20px;
+            }
+
+            nav a {
+                font-size: 13px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Vinheta de Abertura -->
+    <div class="vinheta" id="vinheta">
+        <div class="vinheta-content">
+            <div class="vinheta-logo">Abner de Moura Oliveira</div>
+            <div class="vinheta-line"></div>
+            <div class="vinheta-subtitle">Desenvolvedor de Sistemas</div>
+        </div>
+    </div>
+
+    <!-- Navegação -->
+    <nav>
+        <div class="container">
+            <div class="logo fade-in">Abner de Moura Oliveira</div>
+            <ul>
+                <li><a href="#inicio" class="fade-in delay-1">Início</a></li>
+                <li><a href="#sobre" class="fade-in delay-2">Sobre</a></li>
+                <li><a href="#projetos" class="fade-in delay-3">Projetos</a></li>
+                <li><a href="#habilidades" class="fade-in delay-4">Habilidades</a></li>
+                <li><a href="contato.html" class="fade-in delay-4">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="fade-in">Abner Oliveira</h1>
+                <p class="subtitle fade-in delay-1">Desenvolvedor de Sistemas</p>
+                <p class="fade-in delay-2">
+                    Formado no Ensino Médio Técnico em Desenvolvimento de Sistemas com foco em programação, lógica, 
+                    estrutura de dados, manipulação de dados em Python e bancos de dados.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre">
+        <div class="container">
+            <h2 class="fade-in">Sobre</h2>
+            <p class="fade-in delay-1">
+                Formado no Ensino Médio Técnico em Desenvolvimento de Sistemas, com experiência prática em programação, 
+                lógica computacional e desenvolvimento de soluções. Especializado em manipulação e análise de dados em Python, 
+                estrutura de dados e bancos de dados. Sempre focado em criar soluções eficientes e bem estruturadas através 
+                de código limpo e boas práticas de desenvolvimento.
+            </p>
+            <p class="fade-in delay-2" style="margin-top: 20px;">
+                Trabalho com projetos que envolvem automação de processos, análise de dados, criação de sistemas de gestão 
+                e desenvolvimento de aplicações web. Busco constantemente aprimorar minhas habilidades técnicas e aplicar 
+                conhecimento prático em soluções reais.
+            </p>
+        </div>
+    </section>
+
+    <!-- Projetos -->
+    <section id="projetos">
+        <div class="container">
+            <h2 class="fade-in">Projetos</h2>
+            
+            <div class="projects-grid">
+                <div class="project-card fade-in delay-1">
+                    <a href="projetos/jogo-2d-narrativo.html">
+                        <div class="project-type">Projeto JavaScript</div>
+                        <h3>Jogo 2D Narrativo</h3>
+                        <p>Projeto pessoal focado em lógica, sistemas de jogo e narrativa interativa com múltiplas escolhas e finais.</p>
+                        <span class="project-link">Ver projeto →</span>
+                    </a>
+                </div>
+
+                <div class="project-card fade-in delay-2">
+                    <a href="projetos/sistema-gestao-escolar.html">
+                        <div class="project-type">Case Study - Python/JavaScript</div>
+                        <h3>Sistema de Gestão Escolar</h3>
+                        <p>Estudo de uma aplicação para organização de alunos, turmas e notas, com foco em lógica e estrutura de dados.</p>
+                        <span class="project-link">Ver projeto →</span>
+                    </a>
+                </div>
+
+                <div class="project-card fade-in delay-3">
+                    <a href="projetos/organizacao-pessoal.html">
+                        <div class="project-type">Projeto Experimental - HTML/CSS/JS</div>
+                        <h3>Aplicação Web de Organização Pessoal</h3>
+                        <p>Prototipo criado para estudo de interfaces e interação usando HTML, CSS e JavaScript com armazenamento local.</p>
+                        <span class="project-link">Ver projeto →</span>
+                    </a>
+                </div>
+
+                <div class="project-card fade-in delay-1">
+                    <a href="projetos/calculadora-python.html">
+                        <div class="project-type">Projeto Python - JavaScript</div>
+                        <h3>Calculadora Python</h3>
+                        <p>Calculadora completa com operações básicas, implementada com lógica Python em JavaScript para demonstração.</p>
+                        <span class="project-link">Ver projeto →</span>
+                    </a>
+                </div>
+
+                <div class="project-card fade-in delay-2">
+                    <a href="projetos/gerador-senhas.html">
+                        <div class="project-type">Projeto Python</div>
+                        <h3>Gerador de Senhas Python</h3>
+                        <p>Gerador de senhas seguras com opções de personalização e análise de força, implementado com lógica Python.</p>
+                        <span class="project-link">Ver projeto →</span>
+                    </a>
+                </div>
+
+                <div class="project-card fade-in delay-3">
+                    <a href="projetos/analisador-texto.html">
+                        <div class="project-type">Projeto Python</div>
+                        <h3>Analisador de Texto Python</h3>
+                        <p>Ferramenta para análise de textos com estatísticas, frequência de palavras e métricas de leitura.</p>
+                        <span class="project-link">Ver projeto →</span>
+                    </a>
+                </div>
+
+                <div class="project-card fade-in delay-1">
+                    <a href="projetos/calculadora-cientifica.html">
+                        <div class="project-type">Projeto JavaScript</div>
+                        <h3>Calculadora Científica JavaScript</h3>
+                        <p>Calculadora avançada com funções matemáticas: seno, cosseno, logaritmo, potência e constantes matemáticas.</p>
+                        <span class="project-link">Ver projeto →</span>
+                    </a>
+                </div>
+
+                <div class="project-card fade-in delay-2">
+                    <a href="projetos/jogo-da-velha.html">
+                        <div class="project-type">Projeto JavaScript</div>
+                        <h3>Jogo da Velha JavaScript</h3>
+                        <p>Jogo da velha interativo com sistema de pontuação e histórico de vitórias usando localStorage.</p>
+                        <span class="project-link">Ver projeto →</span>
+                    </a>
+                </div>
+
+                <div class="project-card fade-in delay-3">
+                    <a href="projetos/conversor-moedas.html">
+                        <div class="project-type">Projeto JavaScript</div>
+                        <h3>Conversor de Moedas JavaScript</h3>
+                        <p>Conversor de moedas internacionais com múltiplas opções de câmbio e conversão em tempo real.</p>
+                        <span class="project-link">Ver projeto →</span>
+                    </a>
+                </div>
+
+                <div class="project-card fade-in delay-1">
+                    <a href="projetos/quiz-interativo.html">
+                        <div class="project-type">Projeto Python - JavaScript</div>
+                        <h3>Quiz Interativo Python</h3>
+                        <p>Quiz interativo sobre Python com sistema de pontuação e feedback imediato sobre respostas.</p>
+                        <span class="project-link">Ver projeto →</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Habilidades -->
+    <section id="habilidades">
+        <div class="container">
+            <h2 class="fade-in">Habilidades</h2>
+            <div class="skills-list">
+                <div class="skill-item fade-in delay-1">Python</div>
+                <div class="skill-item fade-in delay-2">Manipulação de Dados Python</div>
+                <div class="skill-item fade-in delay-3">Estrutura de Dados</div>
+                <div class="skill-item fade-in delay-1">Bancos de Dados</div>
+                <div class="skill-item fade-in delay-2">JavaScript</div>
+                <div class="skill-item fade-in delay-3">C#</div>
+                <div class="skill-item fade-in delay-1">Java</div>
+                <div class="skill-item fade-in delay-2">HTML</div>
+                <div class="skill-item fade-in delay-3">CSS</div>
+                <div class="skill-item fade-in delay-1">Excel</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="fade-in">GitHub</a>
+                <a href="mailto:abnermoliver@gmail.com" class="fade-in delay-1">Email</a>
+                <a href="tel:+553182698521" class="fade-in delay-2">Telefone</a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="fade-in delay-3">LinkedIn</a>
+            </div>
+            <div class="contact-info fade-in delay-4">
+                Email: <a href="mailto:abnermoliver@gmail.com">abnermoliver@gmail.com</a> | 
+                Telefone: <a href="tel:+553182698521">+55 31 8269-8521</a>
+            </div>
+            <p class="fade-in delay-3">© Abner de Moura Oliveira</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

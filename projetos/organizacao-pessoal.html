@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplicação Web de Organização Pessoal - Abner Oliveira</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #121212;
+            --bg-card: #1a1a1a;
+            --text-primary: #e5e5e5;
+            --text-secondary: #a0a0a0;
+            --accent-blue: #4a9eff;
+            --success: #4ade80;
+            --warning: #fbbf24;
+            --danger: #f87171;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: var(--accent-blue);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .back-btn:hover {
+            color: var(--accent-blue);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(74, 158, 255, 0.1);
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            color: var(--accent-blue);
+            border-bottom-color: var(--accent-blue);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .section {
+            background: var(--bg-card);
+            border: 1px solid rgba(74, 158, 255, 0.2);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            background: var(--bg-secondary);
+            border: 1px solid rgba(74, 158, 255, 0.2);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        button {
+            padding: 12px 24px;
+            background: var(--accent-blue);
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #5aaaff;
+        }
+
+        .todo-item, .note-item {
+            background: var(--bg-secondary);
+            border: 1px solid rgba(74, 158, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .todo-item.completed {
+            opacity: 0.5;
+            text-decoration: line-through;
+        }
+
+        .todo-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--accent-blue);
+            cursor: pointer;
+        }
+
+        .todo-content, .note-content {
+            flex: 1;
+        }
+
+        .todo-title, .note-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .todo-description, .note-text {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .todo-priority {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .priority-high {
+            background: rgba(248, 113, 113, 0.2);
+            color: var(--danger);
+        }
+
+        .priority-medium {
+            background: rgba(251, 191, 36, 0.2);
+            color: var(--warning);
+        }
+
+        .priority-low {
+            background: rgba(74, 222, 128, 0.2);
+            color: var(--success);
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 12px;
+            background: var(--bg-primary);
+            color: var(--accent-blue);
+            border: 1px solid var(--accent-blue);
+        }
+
+        .btn-small:hover {
+            background: rgba(74, 158, 255, 0.1);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(74, 158, 255, 0.2);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../index.html" class="back-btn">← Voltar ao Portfólio</a>
+        <h1>Aplicação Web de Organização Pessoal</h1>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-value" id="totalTodos">0</div>
+                <div class="stat-label">Tarefas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="completedTodos">0</div>
+                <div class="stat-label">Concluídas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalNotes">0</div>
+                <div class="stat-label">Notas</div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('todos')">Tarefas</button>
+            <button class="tab" onclick="showTab('notes')">Notas</button>
+        </div>
+
+        <!-- Tab Tarefas -->
+        <div id="todos" class="tab-content active">
+            <div class="section">
+                <h2 style="color: var(--accent-blue); margin-bottom: 20px;">Nova Tarefa</h2>
+                <div class="form-group">
+                    <label>Título</label>
+                    <input type="text" id="todoTitle" placeholder="Título da tarefa">
+                </div>
+                <div class="form-group">
+                    <label>Descrição</label>
+                    <textarea id="todoDescription" rows="3" placeholder="Descrição opcional"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Prioridade</label>
+                    <select id="todoPriority">
+                        <option value="low">Baixa</option>
+                        <option value="medium" selected>Média</option>
+                        <option value="high">Alta</option>
+                    </select>
+                </div>
+                <button onclick="addTodo()">Adicionar Tarefa</button>
+            </div>
+
+            <div class="section">
+                <h2 style="color: var(--accent-blue); margin-bottom: 20px;">Minhas Tarefas</h2>
+                <div id="todosList"></div>
+            </div>
+        </div>
+
+        <!-- Tab Notas -->
+        <div id="notes" class="tab-content">
+            <div class="section">
+                <h2 style="color: var(--accent-blue); margin-bottom: 20px;">Nova Nota</h2>
+                <div class="form-group">
+                    <label>Título</label>
+                    <input type="text" id="noteTitle" placeholder="Título da nota">
+                </div>
+                <div class="form-group">
+                    <label>Conteúdo</label>
+                    <textarea id="noteContent" rows="5" placeholder="Escreva sua nota aqui..."></textarea>
+                </div>
+                <button onclick="addNote()">Salvar Nota</button>
+            </div>
+
+            <div class="section">
+                <h2 style="color: var(--accent-blue); margin-bottom: 20px;">Minhas Notas</h2>
+                <div id="notesList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let todos = JSON.parse(localStorage.getItem('todos')) || [];
+        let notes = JSON.parse(localStorage.getItem('notes')) || [];
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+
+            if (tabName === 'todos') {
+                renderTodos();
+            } else {
+                renderNotes();
+            }
+        }
+
+        function addTodo() {
+            const title = document.getElementById('todoTitle').value;
+            const description = document.getElementById('todoDescription').value;
+            const priority = document.getElementById('todoPriority').value;
+
+            if (!title.trim()) {
+                alert('Digite um título para a tarefa!');
+                return;
+            }
+
+            todos.push({
+                id: Date.now(),
+                title,
+                description,
+                priority,
+                completed: false
+            });
+
+            localStorage.setItem('todos', JSON.stringify(todos));
+            
+            document.getElementById('todoTitle').value = '';
+            document.getElementById('todoDescription').value = '';
+            document.getElementById('todoPriority').value = 'medium';
+
+            renderTodos();
+            updateStats();
+        }
+
+        function addNote() {
+            const title = document.getElementById('noteTitle').value;
+            const content = document.getElementById('noteContent').value;
+
+            if (!title.trim() || !content.trim()) {
+                alert('Preencha título e conteúdo!');
+                return;
+            }
+
+            notes.push({
+                id: Date.now(),
+                title,
+                content
+            });
+
+            localStorage.setItem('notes', JSON.stringify(notes));
+            
+            document.getElementById('noteTitle').value = '';
+            document.getElementById('noteContent').value = '';
+
+            renderNotes();
+            updateStats();
+        }
+
+        function toggleTodo(id) {
+            todos = todos.map(todo => 
+                todo.id === id ? { ...todo, completed: !todo.completed } : todo
+            );
+            localStorage.setItem('todos', JSON.stringify(todos));
+            renderTodos();
+            updateStats();
+        }
+
+        function deleteTodo(id) {
+            if (confirm('Deseja realmente remover esta tarefa?')) {
+                todos = todos.filter(todo => todo.id !== id);
+                localStorage.setItem('todos', JSON.stringify(todos));
+                renderTodos();
+                updateStats();
+            }
+        }
+
+        function deleteNote(id) {
+            if (confirm('Deseja realmente remover esta nota?')) {
+                notes = notes.filter(note => note.id !== id);
+                localStorage.setItem('notes', JSON.stringify(notes));
+                renderNotes();
+                updateStats();
+            }
+        }
+
+        function renderTodos() {
+            const list = document.getElementById('todosList');
+            if (todos.length === 0) {
+                list.innerHTML = '<p style="color: var(--text-secondary); text-align: center;">Nenhuma tarefa cadastrada</p>';
+                return;
+            }
+
+            const sortedTodos = [...todos].sort((a, b) => {
+                const priorityOrder = { high: 3, medium: 2, low: 1 };
+                return priorityOrder[b.priority] - priorityOrder[a.priority];
+            });
+
+            list.innerHTML = sortedTodos.map(todo => `
+                <div class="todo-item ${todo.completed ? 'completed' : ''}">
+                    <input type="checkbox" ${todo.completed ? 'checked' : ''} 
+                           onchange="toggleTodo(${todo.id})">
+                    <div class="todo-content">
+                        <div class="todo-title">${todo.title}</div>
+                        ${todo.description ? `<div class="todo-description">${todo.description}</div>` : ''}
+                    </div>
+                    <span class="todo-priority priority-${todo.priority}">
+                        ${todo.priority === 'high' ? 'Alta' : todo.priority === 'medium' ? 'Média' : 'Baixa'}
+                    </span>
+                    <button class="btn-small btn-small" onclick="deleteTodo(${todo.id})">Remover</button>
+                </div>
+            `).join('');
+        }
+
+        function renderNotes() {
+            const list = document.getElementById('notesList');
+            if (notes.length === 0) {
+                list.innerHTML = '<p style="color: var(--text-secondary); text-align: center;">Nenhuma nota salva</p>';
+                return;
+            }
+
+            list.innerHTML = notes.reverse().map(note => `
+                <div class="note-item">
+                    <div class="note-content">
+                        <div class="note-title">${note.title}</div>
+                        <div class="note-text">${note.content}</div>
+                    </div>
+                    <button class="btn-small" onclick="deleteNote(${note.id})">Remover</button>
+                </div>
+            `).join('');
+        }
+
+        function updateStats() {
+            document.getElementById('totalTodos').textContent = todos.length;
+            document.getElementById('completedTodos').textContent = todos.filter(t => t.completed).length;
+            document.getElementById('totalNotes').textContent = notes.length;
+        }
+
+        window.addEventListener('load', () => {
+            renderTodos();
+            renderNotes();
+            updateStats();
+        });
+    </script>
+</body>
+</html>

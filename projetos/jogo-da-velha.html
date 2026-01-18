@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da Velha JavaScript - Abner Oliveira</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #121212;
+            --bg-card: #1a1a1a;
+            --text-primary: #e5e5e5;
+            --text-secondary: #a0a0a0;
+            --accent-blue: #4a9eff;
+            --success: #4ade80;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .game-container {
+            background: var(--bg-card);
+            border: 1px solid rgba(74, 158, 255, 0.2);
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--accent-blue);
+            margin-bottom: 30px;
+        }
+
+        .status {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            min-height: 30px;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .cell {
+            aspect-ratio: 1;
+            background: var(--bg-secondary);
+            border: 2px solid rgba(74, 158, 255, 0.3);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .cell:hover {
+            background: rgba(74, 158, 255, 0.1);
+            border-color: var(--accent-blue);
+        }
+
+        .cell.x {
+            color: var(--accent-blue);
+        }
+
+        .cell.o {
+            color: var(--success);
+        }
+
+        .cell.winner {
+            background: rgba(74, 158, 255, 0.2);
+            border-color: var(--accent-blue);
+            animation: pulse 0.5s;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            background: var(--bg-secondary);
+            border: 1px solid rgba(74, 158, 255, 0.2);
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        button {
+            padding: 12px 24px;
+            background: var(--accent-blue);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #5aaaff;
+        }
+
+        .back-btn {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .back-btn:hover {
+            color: var(--accent-blue);
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>Jogo da Velha JavaScript</h1>
+        
+        <div class="status" id="status">Vez do Jogador X</div>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-value" id="winsX">0</div>
+                <div class="stat-label">Vitórias X</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="draws">0</div>
+                <div class="stat-label">Empates</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="winsO">0</div>
+                <div class="stat-label">Vitórias O</div>
+            </div>
+        </div>
+
+        <div class="board" id="board">
+            <div class="cell" onclick="makeMove(0)"></div>
+            <div class="cell" onclick="makeMove(1)"></div>
+            <div class="cell" onclick="makeMove(2)"></div>
+            <div class="cell" onclick="makeMove(3)"></div>
+            <div class="cell" onclick="makeMove(4)"></div>
+            <div class="cell" onclick="makeMove(5)"></div>
+            <div class="cell" onclick="makeMove(6)"></div>
+            <div class="cell" onclick="makeMove(7)"></div>
+            <div class="cell" onclick="makeMove(8)"></div>
+        </div>
+
+        <button onclick="resetGame()">Novo Jogo</button>
+
+        <a href="../index.html" class="back-btn">← Voltar ao Portfólio</a>
+    </div>
+
+    <script>
+        let board = ['', '', '', '', '', '', '', '', ''];
+        let currentPlayer = 'X';
+        let gameActive = true;
+        let winsX = parseInt(localStorage.getItem('winsX')) || 0;
+        let winsO = parseInt(localStorage.getItem('winsO')) || 0;
+        let draws = parseInt(localStorage.getItem('draws')) || 0;
+
+        const winningConditions = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8],
+            [0, 3, 6], [1, 4, 7], [2, 5, 8],
+            [0, 4, 8], [2, 4, 6]
+        ];
+
+        function updateStats() {
+            document.getElementById('winsX').textContent = winsX;
+            document.getElementById('winsO').textContent = winsO;
+            document.getElementById('draws').textContent = draws;
+        }
+
+        function makeMove(index) {
+            if (board[index] !== '' || !gameActive) return;
+
+            board[index] = currentPlayer;
+            updateBoard();
+
+            if (checkWinner()) {
+                gameActive = false;
+                if (currentPlayer === 'X') {
+                    winsX++;
+                    document.getElementById('status').textContent = 'Jogador X venceu!';
+                } else {
+                    winsO++;
+                    document.getElementById('status').textContent = 'Jogador O venceu!';
+                }
+                localStorage.setItem('winsX', winsX);
+                localStorage.setItem('winsO', winsO);
+                updateStats();
+                highlightWinner();
+                return;
+            }
+
+            if (board.every(cell => cell !== '')) {
+                gameActive = false;
+                draws++;
+                document.getElementById('status').textContent = 'Empate!';
+                localStorage.setItem('draws', draws);
+                updateStats();
+                return;
+            }
+
+            currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+            document.getElementById('status').textContent = `Vez do Jogador ${currentPlayer}`;
+        }
+
+        function checkWinner() {
+            return winningConditions.some(condition => {
+                const [a, b, c] = condition;
+                return board[a] && board[a] === board[b] && board[a] === board[c];
+            });
+        }
+
+        function highlightWinner() {
+            const winningCondition = winningConditions.find(condition => {
+                const [a, b, c] = condition;
+                return board[a] && board[a] === board[b] && board[a] === board[c];
+            });
+
+            if (winningCondition) {
+                winningCondition.forEach(index => {
+                    document.getElementById('board').children[index].classList.add('winner');
+                });
+            }
+        }
+
+        function updateBoard() {
+            const cells = document.getElementById('board').children;
+            for (let i = 0; i < 9; i++) {
+                const cell = cells[i];
+                cell.textContent = board[i];
+                cell.className = 'cell';
+                if (board[i] === 'X') {
+                    cell.classList.add('x');
+                } else if (board[i] === 'O') {
+                    cell.classList.add('o');
+                }
+            }
+        }
+
+        function resetGame() {
+            board = ['', '', '', '', '', '', '', '', ''];
+            currentPlayer = 'X';
+            gameActive = true;
+            document.getElementById('status').textContent = 'Vez do Jogador X';
+            updateBoard();
+        }
+
+        window.addEventListener('load', () => {
+            updateStats();
+            updateBoard();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - Abner de Moura Oliveira</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #121212;
+            --bg-card: #1a1a1a;
+            --text-primary: #e5e5e5;
+            --text-secondary: #a0a0a0;
+            --accent-blue: #4a9eff;
+            --accent-blue-hover: #5aaaff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Background com textura sutil */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(74, 158, 255, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(74, 158, 255, 0.02) 0%, transparent 50%),
+                linear-gradient(180deg, transparent 0%, rgba(74, 158, 255, 0.01) 100%);
+            background-size: 100% 100%;
+            pointer-events: none;
+            z-index: 0;
+            animation: subtleMove 20s ease-in-out infinite;
+        }
+
+        @keyframes subtleMove {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-10px, -10px); }
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(74, 158, 255, 0.02) 2px, rgba(74, 158, 255, 0.02) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(74, 158, 255, 0.02) 2px, rgba(74, 158, 255, 0.02) 4px);
+            background-size: 200px 200px;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navegação */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(74, 158, 255, 0.1);
+            padding: 20px 0;
+            z-index: 1000;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 32px;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 140px 24px 80px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .hero .subtitle {
+            font-size: 20px;
+            color: var(--accent-blue);
+            font-weight: 500;
+            margin-bottom: 40px;
+        }
+
+        /* Conteúdo */
+        .content-section {
+            padding: 60px 0;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(74, 158, 255, 0.1);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        .info-card h2 {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--accent-blue);
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(74, 158, 255, 0.1);
+        }
+
+        .info-item {
+            margin-bottom: 25px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .info-item:before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        .info-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-size: 18px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .info-value a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .info-value a:hover {
+            color: var(--accent-blue-hover);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .skill-tag {
+            background: var(--bg-secondary);
+            border: 1px solid rgba(74, 158, 255, 0.2);
+            border-radius: 6px;
+            padding: 12px 20px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .skill-tag:hover {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+            padding: 12px 24px;
+            border: 1px solid rgba(74, 158, 255, 0.2);
+            border-radius: 6px;
+        }
+
+        .back-btn:hover {
+            color: var(--accent-blue);
+            border-color: var(--accent-blue);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in.delay-1 { transition-delay: 0.1s; }
+        .fade-in.delay-2 { transition-delay: 0.2s; }
+        .fade-in.delay-3 { transition-delay: 0.3s; }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .info-card {
+                padding: 25px;
+            }
+
+            nav ul {
+                gap: 20px;
+            }
+
+            nav a {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegação -->
+    <nav>
+        <div class="container">
+            <div class="logo fade-in">Abner de Moura Oliveira</div>
+            <ul>
+                <li><a href="index.html#inicio" class="fade-in delay-1">Início</a></li>
+                <li><a href="index.html#sobre" class="fade-in delay-2">Sobre</a></li>
+                <li><a href="index.html#projetos" class="fade-in delay-3">Projetos</a></li>
+                <li><a href="index.html#habilidades" class="fade-in delay-4">Habilidades</a></li>
+                <li><a href="contato.html" class="fade-in delay-4">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="fade-in">Informações de Contato</h1>
+            <p class="subtitle fade-in delay-1">Abner de Moura Oliveira</p>
+        </div>
+    </section>
+
+    <!-- Conteúdo -->
+    <section class="content-section">
+        <div class="container">
+            <!-- Informações Pessoais -->
+            <div class="info-card fade-in">
+                <h2>Informações Pessoais</h2>
+                
+                <div class="info-item">
+                    <div class="info-label">Nome Completo</div>
+                    <div class="info-value">Abner de Moura Oliveira</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">Formação</div>
+                    <div class="info-value">Ensino Médio Técnico em Desenvolvimento de Sistemas</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">Profissão</div>
+                    <div class="info-value">Desenvolvedor de Sistemas</div>
+                </div>
+            </div>
+
+            <!-- Contato -->
+            <div class="info-card fade-in delay-1">
+                <h2>Contato</h2>
+                
+                <div class="info-item">
+                    <div class="info-label">Email</div>
+                    <div class="info-value">
+                        <a href="mailto:abnermoliver@gmail.com">abnermoliver@gmail.com</a>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">Telefone</div>
+                    <div class="info-value">
+                        <a href="tel:+553182698521">+55 31 8269-8521</a>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">GitHub</div>
+                    <div class="info-value">
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer">github.com</a>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">LinkedIn</div>
+                    <div class="info-value">
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">linkedin.com</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Habilidades Técnicas -->
+            <div class="info-card fade-in delay-2">
+                <h2>Habilidades Técnicas</h2>
+                
+                <div class="skills-grid">
+                    <div class="skill-tag">Python</div>
+                    <div class="skill-tag">Manipulação de Dados Python</div>
+                    <div class="skill-tag">Estrutura de Dados</div>
+                    <div class="skill-tag">Bancos de Dados</div>
+                    <div class="skill-tag">JavaScript</div>
+                    <div class="skill-tag">C#</div>
+                    <div class="skill-tag">Java</div>
+                    <div class="skill-tag">HTML</div>
+                    <div class="skill-tag">CSS</div>
+                    <div class="skill-tag">Excel</div>
+                </div>
+            </div>
+
+            <!-- Áreas de Especialização -->
+            <div class="info-card fade-in delay-3">
+                <h2>Áreas de Especialização</h2>
+                
+                <div class="info-item">
+                    <div class="info-label">Desenvolvimento Backend</div>
+                    <div class="info-value">Python para manipulação e análise de dados</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">Estruturas de Dados</div>
+                    <div class="info-value">Implementação e otimização de estruturas de dados</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">Bancos de Dados</div>
+                    <div class="info-value">Design e manipulação de bancos de dados</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">Desenvolvimento Web</div>
+                    <div class="info-value">Frontend e backend com HTML, CSS e JavaScript</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">Automação e Análise</div>
+                    <div class="info-value">Automação de processos e análise de dados</div>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <a href="index.html" class="back-btn fade-in delay-3">← Voltar ao Portfólio</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Animações baseadas em scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observar todos os elementos com classe fade-in
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Animar elementos do hero imediatamente ao carregar
+        window.addEventListener('load', () => {
+            const heroElements = document.querySelectorAll('.hero .fade-in');
+            heroElements.forEach(el => el.classList.add('visible'));
+        });
+    </script>
+</body>
+</html>
